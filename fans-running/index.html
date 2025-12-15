@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fansランニング部 | メンバー募集中</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- デザイン変数（モノトーン・シック） --- */
+        :root {
+            --text-main: #111111;
+            --text-sub: #555555;
+            --bg-body: #ffffff;
+            --bg-gray: #F5F7F9; /* 洗練された薄いグレー */
+            --accent: #111111; /* 黒 */
+            --white: #ffffff;
+            --line-green: #06C755; /* LINE公式カラー */
+        }
+
+        /* --- 基本設定 --- */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0;
+            background-color: var(--bg-body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.05em;
+        }
+
+        p {
+            margin: 0 0 1.5em;
+            color: var(--text-sub);
+        }
+
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+        a:hover { opacity: 0.7; }
+        
+        img { max-width: 100%; height: auto; vertical-align: bottom; }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .text-center { text-align: center; }
+
+        /* --- 共通コンポーネント: セクションヘッダー --- */
+        section { padding: 100px 0; }
+        .bg-gray { background-color: var(--bg-gray); }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-icon-circle {
+            background: #222;
+            color: #fff;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .section-title-en {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .section-title-ja {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            letter-spacing: 0.1em;
+        }
+
+        /* --- 通常ボタン --- */
+        .btn {
+            display: inline-block;
+            background-color: #111;
+            color: #fff;
+            padding: 18px 60px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            opacity: 1;
+        }
+
+        /* --- LINE専用ボタン & ボックス --- */
+        .btn-line {
+            display: inline-block;
+            background-color: var(--line-green);
+            color: #fff;
+            padding: 18px 60px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.3);
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-line:hover {
+            background-color: #05b34c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 199, 85, 0.4);
+            opacity: 1;
+        }
+        .line-box {
+            background: #fff;
+            padding: 60px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #eee;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1486218119243-13883505764c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        /* --- About --- */
+        .about-lead {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.05rem;
+        }
+
+        /* 主催者カード（横長・角丸） */
+        .organizer-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px 30px;
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .organizer-card:hover { transform: translateY(-3px); }
+
+        .organizer-card img {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center; 
+            margin-right: 20px;
+            background-color: #eee;
+        }
+        .organizer-info { text-align: left; flex: 1; }
+        .organizer-role { font-size: 0.8rem; color: #777; font-weight: 700; display: block; margin-bottom: 4px;}
+        .organizer-name { font-size: 1.3rem; font-weight: 700; margin: 0; }
+        .arrow-icon { font-size: 1.2rem; color: #333; }
+
+
+        /* --- Features --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .feature-item {
+            text-align: center;
+        }
+        .feature-icon-wrapper {
+            width: 100px; height: 100px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.5rem;
+            color: #111;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .feature-title { font-size: 1.4rem; margin-bottom: 15px; }
+
+
+        /* --- Organizer Profile --- */
+        .profile-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .profile-img-large {
+            width: 250px; height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .profile-content { text-align: left; max-width: 500px; }
+        .profile-sns { margin: 20px 0; }
+        .profile-sns a {
+            font-size: 1.5rem; margin-right: 20px; color: #333;
+            background: #f4f4f4; width: 40px; height: 40px; line-height: 40px;
+            text-align: center; border-radius: 50%; display: inline-block;
+        }
+        .message-box {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        /* --- Overview Table --- */
+        .overview-table {
+            width: 100%; max-width: 800px; margin: 0 auto;
+            border-collapse: collapse;
+            border: 1px solid #eee;
+        }
+        .overview-table th, .overview-table td {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        .overview-table th { background: #fafafa; width: 30%; color: #555; }
+        .overview-table td { font-weight: 500; }
+
+
+        /* --- FAQ Accordion --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-details {
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .faq-summary {
+            padding: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+        }
+        .faq-summary::-webkit-details-marker { display: none; }
+        .faq-summary::after {
+            content: '+';
+            position: absolute;
+            right: 25px; top: 50%; transform: translateY(-50%);
+            font-size: 1.5rem; font-weight: 400;
+        }
+        details[open] .faq-summary::after { content: '-'; }
+        .faq-answer {
+            padding: 0 25px 25px;
+            color: var(--text-sub);
+            border-top: 1px solid #f5f5f5;
+            padding-top: 20px;
+        }
+
+
+        /* --- Footer --- */
+        footer {
+            background: #111;
+            color: #fff;
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+
+        /* --- Responsive (Mobile) --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title-en { font-size: 2.2rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .profile-wrapper { flex-direction: column; text-align: center; }
+            .profile-content { text-align: center; }
+            .overview-table th, .overview-table td { display: block; width: 100%; }
+            .overview-table th { background: transparent; padding-bottom: 5px; color: #888; }
+            .overview-table td { padding-top: 5px; }
+            .btn-line { padding: 15px 40px; font-size: 1rem; width: 80%; } /* スマホでのボタン調整 */
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h2 style="font-size: 1.2rem; margin-bottom: 20px; letter-spacing: 0.2em; font-weight: 700;">MEMBER RECRUITMENT</h2>
+            <h1>Fans Running Club</h1>
+            <p>走る楽しさ × 出会う喜び</p>
+            <a href="#join-form" class="btn">参加を申し込む</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container text-center">
+            <div class="section-header">
+                <div class="section-icon-circle"><i class="fas fa-quote-left"></i></div>
+                <h2 class="section-title-en">About</h2>
+                <p class="section-title-ja">コミュニティについて</p>
+            </div>
+            <h3 class="about-lead">学び合い、繋がり合い<br>成長し合う場所</h3>
+            <p class="about-text">
+                このコミュニティは、走ることを通じて新しい仲間と出会い、共に成長していく場所です。経験やスキルの有無に関わらず、誰もが安心して参加できる環境を大切にしています。
+            </p>
+            
+            <a href="#organizer" class="organizer-card">
+                <img src="S__35348533.jpg" alt="新居 優志">
+                <div class="organizer-info">
+                    <span class="organizer-role">主催/運営責任者</span>
+                    <h4 class="organizer-name">新居 優志</h4>
+                </div>
+                <div class="arrow-icon"><i class="fas fa-arrow-right"></i></div>
+            </a>
+        </div>
+    </section>
+
+    <section id="features" class="bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon-circle"><i class="fas fa-lightbulb"></i></div>
+                <h2 class="section-title-en">Features</h2>
+                <p class="section-title-ja">コミュニティの特徴</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-user-friends"></i></div>
+                    <h3 class="feature-title">誰でもウェルカム</h3>
+                    <p>学生、社会人、運動未経験者。どんなバックグラウンドでも大歓迎です。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-running"></i></div>
+                    <h3 class="feature-title">挑戦を応援する</h3>
+                    <p>「走ってみたい」という気持ちがあればOK。失敗を恐れずチャレンジできる環境です。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-handshake"></i></div>
+                    <h3 class="feature-title">つながりが広がる</h3>
+                    <p>ランニング後の交流会などを通して、普段の生活では出会えない仲間と繋がれます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="organizer">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon-circle"><i class="fas fa-user"></i></div>
+                <h2 class="section-title-en">Organizer</h2>
+                <p class="section-title-ja">主催者の紹介</p>
+            </div>
+            
+            <div class="profile-wrapper">
+                <img src="S__35348533.jpg" alt="新居 優志" class="profile-img-large">
+                
+                <div class="profile-content">
+                    <p style="font-weight: 700; color: #777; margin-bottom: 5px;">コミュニティ運営責任者</p>
+                    <h3 style="font-size: 2rem; margin-bottom: 20px;">新居 優志</h3>
+                    <div class="profile-sns">
+                        <a href="https://www.instagram.com/yourlife_withfans" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div class="message-box">
+                        「学生のうちに何か新しいことをやってみたい」「仲間と一緒に挑戦したい」――そんな思いを持つ人を歓迎します。ここは失敗を恐れずアイデアを形にできる環境があります。少しでも興味があれば、ぜひ気軽に参加してみてください。あなたと一緒に活動できるのを楽しみにしています！
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon-circle"><i class="fas fa-list"></i></div>
+                <h2 class="section-title-en">Overview</h2>
+                <p class="section-title-ja">募集要項</p>
+            </div>
+            <table class="overview-table">
+                <tr><th>対象</th><td>学生・社会人問わず、ランニングに興味がある方</td></tr>
+                <tr><th>活動内容</th><td>グループラン、交流イベントなど</td></tr>
+                <tr><th>活動場所</th><td>近隣の公園 / オンライン / 地域の施設など</td></tr>
+                <tr><th>参加費</th><td>無料（イベントにより実費が発生する場合あり）</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon-circle"><i class="fas fa-question"></i></div>
+                <h2 class="section-title-en">FAQ</h2>
+                <p class="section-title-ja">よくある質問</p>
+            </div>
+            <div class="faq-container">
+                <details class="faq-details">
+                    <summary class="faq-summary">初めての参加でも大丈夫ですか？</summary>
+                    <div class="faq-answer">もちろんです！ほとんどの方がお一人での初参加です。すぐに馴染める雰囲気作りを大切にしています。</div>
+                </details>
+                <details class="faq-details">
+                    <summary class="faq-summary">入会方法を教えてください。</summary>
+                    <div class="faq-answer">下の申し込みボタンからLINE公式アカウントを友だち追加してください。詳細をご案内します。</div>
+                </details>
+                <details class="faq-details">
+                    <summary class="faq-summary">運動が苦手でも大丈夫ですか？</summary>
+                    <div class="faq-answer">問題ありません。ご自身のペースで参加できますし、運営サポートなどの関わり方も可能です。</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="join-form" class="bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon-circle"><i class="fab fa-line"></i></div>
+                <h2 class="section-title-en">Join Us</h2>
+                <p class="section-title-ja">参加申し込み</p>
+            </div>
+            
+            <div class="line-box">
+                <h3 style="font-size: 1.5rem; margin-bottom: 20px;">公式LINEからエントリー</h3>
+                <p style="margin-bottom: 40px;">
+                    参加申し込みやお問い合わせは、公式LINEにて受け付けています。<br>
+                    以下のボタンから「友だち追加」をして、メッセージを送ってください！
+                </p>
+
+                <a href="https://lin.ee/hrnX3Ue" class="btn-line" target="_blank">
+                    <i class="fab fa-line" style="margin-right: 10px;"></i> LINEで友だち追加
+                </a>
+                
+                <p style="font-size: 0.8rem; color: #999; margin-top: 20px;">
+                    ※ご質問などもお気軽にどうぞ
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="font-size: 2rem; margin-bottom: 30px;">Let's Run Together!</h2>
+            <p style="opacity: 0.6; font-size: 0.9rem;">&copy; 2025 Fans Running Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
